@@ -11,6 +11,8 @@ The units are **B** for 1 byte, **KB** for 1000 bytes, **MiB** for 1048576 bytes
 
 The data types for storing the size in bits/bytes are `u64` by default, meaning the highest supported unit is up to **E**. If the `u128` feature is enabled, the data types will use `u128`, increasing the highest supported unit up to **Y**.
 
+The maximum `Byte` or `Bit` value is `u64::MAX` by default, or 10<sup>27</sup> - 1 with the `u128` feature (not `u128::MAX`). Checked constructors such as `from_u128` and `from_u64_with_unit` return `None` if the requested size is too large. The `add` and `multiply` methods return `None` if the result is too large; `subtract` returns `None` if the result would be negative, and `divide` returns `None` for a zero divisor. Handle these results instead of unconditionally calling `unwrap()` when inputs are not known to fit.
+
 ### Unit
 
 The enum `Unit` can be used for representing the unit of bits/bytes.
